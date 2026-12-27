@@ -1,11 +1,13 @@
 import io
 import json
+import os
 import sys
 import tempfile
 import threading
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -55,6 +57,11 @@ class Drawing(Base):
         self.assertIn(f"seed {self.given('-s')}", r["text"])
         self.assertEqual((self.notes[0], self.notes[-1]), ("Çizim modeli açılıyor", "Çiziyor, 8/8"))
         self.assertFalse([n for n in self.notes if "1095" in n])         # the count of loaded parts is not a step
+
+    def test_turkish_letters_on_an_english_windows(self):
+        with mock.patch.dict(os.environ, {"PYTHONIOENCODING": "cp1252"}):
+            self.assertTrue(self.draw(prompt="kırmızı ışık")["ok"])
+        self.assertEqual(self.given("-p"), "kırmızı ışık")
 
     def test_shape_and_seed(self):
         self.draw(shape="tall", seed=7)

@@ -4,6 +4,7 @@ import time
 
 from PIL import Image
 
+sys.stdout.reconfigure(encoding="utf-8")               # Windows in English has no "ı" in its old character table
 args = dict(zip(sys.argv[1::2], sys.argv[2::2], strict=True))
 prompt, steps = args["-p"], int(args["--steps"])
 print("[INFO ] loading", args, flush=True)
