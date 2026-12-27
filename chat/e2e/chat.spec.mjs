@@ -449,6 +449,8 @@ test("the logo moves beside the answer, words settle, and the calm setting is re
   await expect(page.locator(".empty .mark #logo")).toBeVisible();
   await send(page, "ilk");
   await expect(last(page).locator(".mark #logo")).toBeVisible();
+  await expect(last(page).locator(".md")).toHaveText("Cevap: ilk (2 mesaj)");
+  await done(page);
   await send(page, "ikinci");
   await expect(page.locator(".bot")).toHaveCount(2);
   await expect(last(page).locator(".mark #logo")).toBeVisible();
