@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  ENGINE: 8c8cc0af7e8c92f05922e3024f454c895c2de66e # Atomic Engine, atomic-v0.1.66-r14
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint and unit tests
+            script: verify
+          - name: Browser tests # with a fake model
+            script: e2e
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: AtomicBot-ai/atomic-engine
+          ref: ${{ env.ENGINE }}
+          path: src
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: python -m venv venv && venv/Scripts/python.exe -m pip install -q -r requirements-dev.txt
+      - run: npm ci
+        working-directory: chat
+      - run: npm run ${{ matrix.script }}
+        working-directory: chat
