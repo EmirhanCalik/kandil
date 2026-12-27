@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kandil</title>
+<link rel="icon" href="/kandil.ico" sizes="any">
+<link rel="icon" href="/kandil.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<script src="/vendor/marked.umd.js" defer></script>
+<script src="/vendor/purify.min.js" defer></script>
+<script src="/vendor/highlight.min.js" defer></script>
+<script src="/vendor/katex/katex.min.js" defer></script>
+<script src="/app.js" type="module"></script>
+</head>
+<body class="first" data-reach="off">
+<svg hidden>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 4H7l3-4zM12 14v6"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M5.6 18.4l1.5-1.5M16.9 7.1l1.5-1.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 0 1 9.5 5a7.5 7.5 0 1 0 9.500 9.500z"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M20 4c-5 1.500-9 5-11 9l2 2c4-2 7.500-6 9-11zM9 13c-3 0-4 2-4 4 0 1.500-1 2.500-2 3 4 1 8 0 8-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><path d="M6 3l13 9-6 1.200-3 6z"/></symbol>
+  <symbol id="i-chrome" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.500"/><path d="M12 8.500h8.300M9 13.800L4.800 6.600M15 13.800l-4.100 7.100"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V6h6l2 3h10v9z"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5zM14 20v-5h5M9 9h6M9 13h3"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path pathLength="1" d="M7 7l10 10M17 7L7 17"/></symbol>
+</svg>
+<span id="logo" aria-hidden="true"><svg viewBox="0 0 250 250"><path class="fill" d="M125.0 114.3C89.5 105.3 66.8 80.4 85.2 49.9C93.8 35.2 113.6 27.3 119.3 7.0C144.9 27.3 176.1 51.1 169.0 80.4C164.8 99.7 147.7 111.0 125.0 114.3zM125.0 95.1C108.0 89.5 100.9 75.9 112.2 62.4C117.9 55.6 125.0 51.1 127.8 43.2C139.2 53.3 150.6 65.8 146.3 79.3C143.5 88.4 134.9 92.9 125.0 95.1zM134.2 130.3C159.8 104.1 192.7 96.9 209.9 128.1C218.3 142.8 215.3 164.0 230.0 179.1C199.6 191.0 163.5 206.2 141.6 185.4C127.1 172.1 125.8 151.7 134.2 130.3zM150.9 139.9C164.3 128.0 179.6 128.6 185.6 145.2C188.7 153.6 189.0 162.0 194.5 168.4C180.0 173.1 163.5 176.8 153.9 166.3C147.5 159.3 147.8 149.7 150.9 139.9zM115.8 130.3C125.7 165.6 115.5 197.7 79.9 197.0C62.9 196.9 46.1 183.7 25.6 188.9C30.5 156.6 35.4 117.7 64.4 109.2C83.2 103.2 101.5 112.3 115.8 130.3zM99.1 139.9C102.8 157.5 94.6 170.4 77.2 167.4C68.4 165.9 61.0 162.0 52.7 163.5C55.8 148.5 60.9 132.5 74.8 129.4C84.0 127.3 92.2 132.5 99.1 139.9z"/><path class="line" pathLength="1" d="M125.0 114.3C89.5 105.3 66.8 80.4 85.2 49.9C93.8 35.2 113.6 27.3 119.3 7.0C144.9 27.3 176.1 51.1 169.0 80.4C164.8 99.7 147.7 111.0 125.0 114.3zM125.0 95.1C108.0 89.5 100.9 75.9 112.2 62.4C117.9 55.6 125.0 51.1 127.8 43.2C139.2 53.3 150.6 65.8 146.3 79.3C143.5 88.4 134.9 92.9 125.0 95.1zM134.2 130.3C159.8 104.1 192.7 96.9 209.9 128.1C218.3 142.8 215.3 164.0 230.0 179.1C199.6 191.0 163.5 206.2 141.6 185.4C127.1 172.1 125.8 151.7 134.2 130.3zM150.9 139.9C164.3 128.0 179.6 128.6 185.6 145.2C188.7 153.6 189.0 162.0 194.5 168.4C180.0 173.1 163.5 176.8 153.9 166.3C147.5 159.3 147.8 149.7 150.9 139.9zM115.8 130.3C125.7 165.6 115.5 197.7 79.9 197.0C62.9 196.9 46.1 183.7 25.6 188.9C30.5 156.6 35.4 117.7 64.4 109.2C83.2 103.2 101.5 112.3 115.8 130.3zM99.1 139.9C102.8 157.5 94.6 170.4 77.2 167.4C68.4 165.9 61.0 162.0 52.7 163.5C55.8 148.5 60.9 132.5 74.8 129.4C84.0 127.3 92.2 132.5 99.1 139.9z"/></svg></span>
+<aside id="side" aria-label="Sohbetler">
+  <button id="new" type="button" title="Yeni sohbet (Ctrl+Shift+O)"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Yeni sohbet</button>
+  <input id="find" type="search" placeholder="Sohbetlerde ara" aria-label="Sohbetlerde ara" autocomplete="off">
+  <nav id="chats" aria-label="Eski sohbetler"></nav>
+  <button id="wishes-open" class="row" type="button"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg>Kalıcı isteklerin</button>
+  <button class="row" id="links-open" type="button"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>Bağlı MCP'ler<span id="links-count"></span></button>
+  <footer>
+    <div>
+      <p id="state" role="status"><span class="dot"></span><span id="state-text">Bağlanıyor</span></p>
+      <p id="speed"></p>
+    </div>
+    <button id="theme" type="button" class="round"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+  </footer>
+</aside>
+<main>
+  <header>
+    <button id="menu" type="button" class="round" aria-label="Sohbetler" aria-expanded="false" aria-controls="side"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <h1 id="title">Yeni sohbet</h1>
+    <button id="save" type="button" class="round" aria-label="Sohbeti dosyaya kaydet" title="Sohbeti dosyaya kaydet"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg></button>
+  </header>
+  <div id="scroll" tabindex="-1">
+    <div id="log" aria-live="off"></div>
+  </div>
+  <form id="composer">
+    <button id="down" type="button" class="round" aria-label="En alta in" hidden><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+    <div id="box">
+      <p id="editing" hidden><span></span><button type="button" class="quiet" id="edit-cancel">Vazgeç</button></p>
+      <ul id="files" aria-label="Eklenen dosyalar"></ul>
+      <textarea id="text" rows="1" placeholder="Bir şey yaz" aria-label="Mesaj"></textarea>
+      <div id="tools">
+        <button id="attach" type="button" class="round" aria-label="Dosya ekle" title="Dosya ekle: PDF, Word, Excel, PowerPoint, metin, resim"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <input id="picker" type="file" multiple hidden>
+        <fieldset id="modes">
+          <legend class="hidden">Neye erişebilir?</legend>
+          <div class="mode" data-kind="internet">
+            <label class="switch"><input type="checkbox" role="switch" name="mode" value="internet" aria-describedby="tip-internet"><span class="track"></span><span>İnternet</span></label>
+            <p class="tip" role="tooltip" id="tip-internet"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span>Web'de arar ve sayfa okur. Aradıkların ve sorduğu sorular dışarı gider.</span></p>
+          </div>
+          <div class="mode" data-kind="files">
+            <label class="switch"><input type="checkbox" role="switch" name="mode" value="files" aria-describedby="tip-files"><span class="track"></span><span>Klasör</span></label>
+            <p class="tip" role="tooltip" id="tip-files"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span>Kandil klasöründe dosya okur, yazar ve yeni klasör açar. İnternet kapalıyken dosyalar dışarı çıkmaz.</span></p>
+          </div>
+          <div class="mode" data-kind="chrome">
+            <label class="switch"><input type="checkbox" role="switch" name="mode" value="chrome" aria-describedby="tip-chrome"><span class="track"></span><span>Chrome</span></label>
+            <p class="tip" role="tooltip" id="tip-chrome"><svg class="i" aria-hidden="true"><use href="#i-chrome"/></svg><span>Kendi Chrome'unda, açık hesaplarınla iş yapar. Bağlanırken Chrome sana sorar, onaydan sonra bütün sekmelere erişebilir.</span></p>
+          </div>
+          <div class="mode" data-kind="computer">
+            <label class="switch"><input type="checkbox" role="switch" name="mode" value="computer" aria-describedby="tip-computer"><span class="track"></span><span>Windows</span></label>
+            <p class="tip" role="tooltip" id="tip-computer"><svg class="i" aria-hidden="true"><use href="#i-mouse"/></svg><span>Fareyi ve klavyeyi kullanıp bilgisayarında senin yerine iş yapar. Ekranındaki her şeyi okuyabilir. Esc hemen durdurur.</span></p>
+          </div>
+        </fieldset>
+        <label class="think">Düşünme
+          <select id="think">
+            <option value="auto" data-about="Soruya göre kendisi seçer">Otomatik</option>
+            <option value="off" data-about="Düşünmeden hemen yazar">Kapalı</option>
+            <option value="low" data-about="Kısa düşünür, basit işler için">Az</option>
+            <option value="normal" data-about="Çoğu iş için uygun">Normal</option>
+            <option value="max" data-about="Uzun düşünür, zor sorular için">Çok</option>
+          </select>
+        </label>
+        <button id="send" type="submit" class="go" aria-label="Gönder" title="Gönder"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button>
+        <button id="stop" type="button" class="go" aria-label="Durdur" title="Durdur" hidden><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg></button>
+      </div>
+    </div>
+    <p id="reach" role="status"></p>
+  </form>
+</main>
+<p id="toast" role="alert" hidden></p>
+<dialog id="links" aria-labelledby="links-title">
+  <h2 id="links-title">Bağlı MCP'ler</h2>
+  <p>Her izin yalnızca kendi araçlarını açar.</p>
+  <div id="links-list"></div>
+  <div class="row">
+    <button type="button" class="quiet" id="links-close">Kapat</button>
+    <button type="button" class="primary" id="links-check">Hepsini dene</button>
+  </div>
+</dialog>
+<dialog id="wishes" aria-labelledby="wishes-title">
+  <h2 id="wishes-title">Kalıcı isteklerin</h2>
+  <p>Buraya yazdıkların her sohbette geçerli olur. Örnek: Kısa cevap ver. Kodları Python ile yaz.</p>
+  <textarea id="wishes-text" rows="6" maxlength="2000" aria-labelledby="wishes-title"></textarea>
+  <div class="row">
+    <button type="button" class="quiet" id="wishes-close">Vazgeç</button>
+    <button type="button" class="primary" id="wishes-save">Kaydet</button>
+  </div>
+</dialog>
+<dialog id="ask">
+  <form method="dialog">
+    <h2 id="ask-title"></h2>
+    <p id="ask-text"></p>
+    <input id="ask-input" maxlength="80" aria-labelledby="ask-title">
+    <div class="row">
+      <button value="no" type="submit" class="quiet" formnovalidate>Vazgeç</button>
+      <button value="yes" type="submit" class="primary" id="ask-yes"></button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
