@@ -8,7 +8,7 @@ A chat window for a large language model that runs on your own Windows computer.
 
 *Kandil* is the Turkish word for an oil lamp. The logo lights up in a different colour for each permission you give.
 
-**The interface is in Turkish only.** This is a personal project made for one computer. Setup takes several manual steps and about 40 GB of downloads (55 GB with drawing).
+**The interface is in Turkish only.** This is a personal project made for one computer. One command sets it up, with about 40 GB of downloads (55 GB with drawing).
 
 ![An answer with a formula](docs/sohbet.png)
 
@@ -43,11 +43,41 @@ Chats, files and pictures stay on your computer in `data/`. Once a day the app a
 ## Requirements
 
 - Windows 11, an NVIDIA graphics card with 8 GB or more, 64 GB RAM. Less memory is not tested.
+- 45 GB of free disk space, 61 GB with drawing.
 - [Python 3.13](https://www.python.org), [Node.js 24](https://nodejs.org) or later, [uv](https://docs.astral.sh/uv/), Git, and Chrome or Edge.
 
 ## Setup
 
 Run the commands in PowerShell.
+
+1. Install Python, Node.js, uv and Git, if you do not have them. Then open a **new** PowerShell window.
+
+   ```powershell
+   "Python.Python.3.13", "OpenJS.NodeJS.LTS", "astral-sh.uv", "Git.Git" | ForEach-Object { winget install -e --id $_ }
+   ```
+
+2. Get the code and start the setup:
+
+   ```powershell
+   git clone https://github.com/EmirhanCalik/kandil
+   cd kandil
+   python tools\install.py
+   ```
+
+   It asks whether you also want drawing, the mouse and keyboard tool and a desktop shortcut. Then it downloads the engines and the model, checks every file against its publisher's checksum, and puts everything in its place. If it stops, for example because the internet is gone, run the same command again: it goes on where it stopped.
+
+3. Start Kandil with the shortcut, or with:
+
+   ```powershell
+   venv\Scripts\pythonw chat\app.py
+   ```
+
+The setup asks its questions in Turkish on a Turkish Windows, otherwise in English. `python tools\install.py --chat` installs only the chat, `--all` everything, both without questions. The Chrome switch needs one more step, see [Your own Chrome](#your-own-chrome).
+
+Kandil was built and measured with another Q4_K_M build of the same model, so the numbers above can differ a little. Other models need changes in `engine.json` and `chat\settings.json`.
+
+<details>
+<summary><b>Setup by hand</b>, the same steps without the setup tool</summary>
 
 1. Get the code, the text engine's server and the Python packages:
 
@@ -84,28 +114,28 @@ Run the commands in PowerShell.
    venv\Scripts\pythonw chat\app.py
    ```
 
-Kandil was built and measured with another Q4_K_M build of the same model, so the numbers above can differ a little. Other models need changes in `engine.json` and `chat\settings.json`.
-
-### Optional parts
-
-**Drawing.** Unpack `sd-master-0a45f1e-bin-win-cuda12-x64.zip` and `cudart-sd-bin-win-cu12-x64.zip` from [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1307-0a45f1e) into `drawing\bin`, and put these files into `drawing\models`. Without them the app hides drawing.
+**Drawing (optional).** Unpack `sd-master-0a45f1e-bin-win-cuda12-x64.zip` and `cudart-sd-bin-win-cu12-x64.zip` from [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1307-0a45f1e) into `drawing\bin`, and put these files into `drawing\models`. Without them the app hides drawing.
 
 | File | From |
 | --- | --- |
 | `z_image_turbo-Q6_K.gguf` | [leejet/Z-Image-Turbo-GGUF](https://huggingface.co/leejet/Z-Image-Turbo-GGUF) |
 | `Qwen3-4B-Instruct-2507-Q6_K.gguf` | [unsloth/Qwen3-4B-Instruct-2507-GGUF](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) |
-| `ae.safetensors` | [Comfy-Org/z_image_turbo](https://huggingface.co/Comfy-Org/z_image_turbo) |
+| `ae.safetensors`, in the folder `split_files/vae` | [Comfy-Org/Z-Image-Turbo](https://huggingface.co/Comfy-Org/Z-Image-Turbo) |
 | `flux-2-klein-4b-Q8_0.gguf` (photo changes) | [leejet/FLUX.2-klein-4B-GGUF](https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF) |
-| `flux2-vae.safetensors` (photo changes) | [Comfy-Org/flux2-klein-4B](https://huggingface.co/Comfy-Org/flux2-klein-4B) |
+| `flux2-vae.safetensors` (photo changes), in the folder `split_files/vae` | [Comfy-Org/Flux-2-Klein-4B](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B) |
 
-**Mouse and keyboard.** [windows-mcp](https://github.com/CursorTouch/Windows-MCP) gets its own environment:
+**Mouse and keyboard (optional).** [windows-mcp](https://github.com/CursorTouch/Windows-MCP) gets its own environment:
 
 ```powershell
 python -m venv winmcp
 winmcp\Scripts\python -m pip install windows-mcp==0.8.5
 ```
 
-**Your own Chrome.** Install the [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) in Chrome's first profile. Do not set its token: without it, Chrome asks you every time.
+</details>
+
+### Your own Chrome
+
+Install the [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) in Chrome's first profile. Do not set its token: without it, Chrome asks you every time.
 
 The tool servers for internet, folder and Chrome are downloaded by `uvx` and `npx` at their first use.
 

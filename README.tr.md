@@ -8,7 +8,7 @@ Kendi Windows bilgisayarında çalışan büyük bir dil modeli için sohbet pen
 
 Logo, verdiğin her izin için başka bir renkte yanar. Adı da buradan geliyor.
 
-Bu, tek bir bilgisayar için yapılmış kişisel bir proje. Kurulum birkaç adımı elle yapmayı ve yaklaşık 40 GB indirmeyi gerektirir (çizimle birlikte 55 GB).
+Bu, tek bir bilgisayar için yapılmış kişisel bir proje. Tek komutla kurulur, yaklaşık 40 GB indirir (çizimle birlikte 55 GB).
 
 ![Formüllü bir cevap](docs/sohbet.png)
 
@@ -43,11 +43,41 @@ Sohbetler, dosyalar ve resimler bilgisayarında, `data/` klasöründe kalır. Uy
 ## Gerekenler
 
 - Windows 11, en az 8 GB bellekli NVIDIA ekran kartı, 64 GB RAM. Daha azı denenmedi.
+- Diskte 45 GB boş yer, çizimle birlikte 61 GB.
 - [Python 3.13](https://www.python.org), [Node.js 24](https://nodejs.org) veya üstü, [uv](https://docs.astral.sh/uv/), Git, Chrome ya da Edge.
 
 ## Kurulum
 
 Komutları PowerShell'de çalıştır.
+
+1. Sende yoksa Python, Node.js, uv ve Git'i kur. Sonra **yeni** bir PowerShell penceresi aç.
+
+   ```powershell
+   "Python.Python.3.13", "OpenJS.NodeJS.LTS", "astral-sh.uv", "Git.Git" | ForEach-Object { winget install -e --id $_ }
+   ```
+
+2. Kodu al ve kurulumu başlat:
+
+   ```powershell
+   git clone https://github.com/EmirhanCalik/kandil
+   cd kandil
+   python tools\install.py
+   ```
+
+   Çizim, fare ve klavye aracı ve masaüstü kısayolu isteyip istemediğini sorar. Sonra motorları ve modeli indirir, her dosyayı yayımcısının verdiği kontrol koduyla karşılaştırır ve yerine koyar. Yarıda kalırsa, örneğin internet koparsa, aynı komutu yeniden çalıştır: kaldığı yerden sürer.
+
+3. Kandil'i kısayolla ya da şu komutla başlat:
+
+   ```powershell
+   venv\Scripts\pythonw chat\app.py
+   ```
+
+`python tools\install.py --chat` yalnızca sohbeti, `--all` her şeyi kurar, ikisi de soru sormaz. Chrome düğmesi için bir adım daha gerekir: [Kendi Chrome'un](#kendi-chromeun).
+
+Kandil, aynı modelin başka bir Q4_K_M sürümüyle yapıldı ve ölçüldü, bu yüzden yukarıdaki sayılar biraz değişebilir. Başka modeller için `engine.json` ve `chat\settings.json` dosyalarını değiştirmek gerekir.
+
+<details>
+<summary><b>Elle kurulum</b>, kurulum aracı olmadan aynı adımlar</summary>
 
 1. Kodu, metin motorunun sunucusunu ve Python paketlerini al:
 
@@ -84,28 +114,28 @@ Komutları PowerShell'de çalıştır.
    venv\Scripts\pythonw chat\app.py
    ```
 
-Kandil, aynı modelin başka bir Q4_K_M sürümüyle yapıldı ve ölçüldü, bu yüzden yukarıdaki sayılar biraz değişebilir. Başka modeller için `engine.json` ve `chat\settings.json` dosyalarını değiştirmek gerekir.
-
-### İsteğe bağlı bölümler
-
-**Çizim.** [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1307-0a45f1e) sayfasındaki `sd-master-0a45f1e-bin-win-cuda12-x64.zip` ve `cudart-sd-bin-win-cu12-x64.zip` dosyalarını `drawing\bin` içine aç, şu dosyaları `drawing\models` içine koy. Bunlar yoksa uygulama çizimi gizler.
+**Çizim (isteğe bağlı).** [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1307-0a45f1e) sayfasındaki `sd-master-0a45f1e-bin-win-cuda12-x64.zip` ve `cudart-sd-bin-win-cu12-x64.zip` dosyalarını `drawing\bin` içine aç, şu dosyaları `drawing\models` içine koy. Bunlar yoksa uygulama çizimi gizler.
 
 | Dosya | Kaynak |
 | --- | --- |
 | `z_image_turbo-Q6_K.gguf` | [leejet/Z-Image-Turbo-GGUF](https://huggingface.co/leejet/Z-Image-Turbo-GGUF) |
 | `Qwen3-4B-Instruct-2507-Q6_K.gguf` | [unsloth/Qwen3-4B-Instruct-2507-GGUF](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) |
-| `ae.safetensors` | [Comfy-Org/z_image_turbo](https://huggingface.co/Comfy-Org/z_image_turbo) |
+| `ae.safetensors`, `split_files/vae` klasöründe | [Comfy-Org/Z-Image-Turbo](https://huggingface.co/Comfy-Org/Z-Image-Turbo) |
 | `flux-2-klein-4b-Q8_0.gguf` (fotoğraf değiştirme) | [leejet/FLUX.2-klein-4B-GGUF](https://huggingface.co/leejet/FLUX.2-klein-4B-GGUF) |
-| `flux2-vae.safetensors` (fotoğraf değiştirme) | [Comfy-Org/flux2-klein-4B](https://huggingface.co/Comfy-Org/flux2-klein-4B) |
+| `flux2-vae.safetensors` (fotoğraf değiştirme), `split_files/vae` klasöründe | [Comfy-Org/Flux-2-Klein-4B](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B) |
 
-**Fare ve klavye.** [windows-mcp](https://github.com/CursorTouch/Windows-MCP) kendi ortamına kurulur:
+**Fare ve klavye (isteğe bağlı).** [windows-mcp](https://github.com/CursorTouch/Windows-MCP) kendi ortamına kurulur:
 
 ```powershell
 python -m venv winmcp
 winmcp\Scripts\python -m pip install windows-mcp==0.8.5
 ```
 
-**Kendi Chrome'un.** [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) eklentisini Chrome'un ilk profiline kur. Token'ını ayarlama: token yokken Chrome her seferinde sana sorar.
+</details>
+
+### Kendi Chrome'un
+
+[Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm) eklentisini Chrome'un ilk profiline kur. Token'ını ayarlama: token yokken Chrome her seferinde sana sorar.
 
 İnternet, klasör ve Chrome araçları ilk kullanımda `uvx` ve `npx` ile indirilir.
 
