@@ -1,0 +1,23 @@
+{
+  "name": "kandil",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "verify": "node tools/verify.mjs",
+    "e2e": "node tools/e2e.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@highlightjs/cdn-assets": "^11.13.0",
+    "@playwright/test": "^1.66.1",
+    "dompurify": "^3.5.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "katex": "^0.19.1",
+    "marked": "^18.4.4"
+  }
+}
