@@ -277,6 +277,14 @@ class Lists(unittest.TestCase):
                 self.assertIn(word, text, readme)
         self.assertIn(install.ENGINE[2], (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
 
+    def test_both_readmes_give_the_same_requirements(self):
+        numbers = []
+        for readme, title in (("README.md", "Requirements"), ("README.tr.md", "Gerekenler")):
+            text = (ROOT / readme).read_text(encoding="utf-8").split(f"## {title}\n")[1].split("\n## ")[0]
+            numbers.append(sorted(re.findall(r"\d+(?:\.\d+)?", text)))
+            self.assertIn(f"/blob/{install.ENGINE[2]}/", text)
+        self.assertEqual(*numbers)
+
 
 if __name__ == "__main__":
     unittest.main()

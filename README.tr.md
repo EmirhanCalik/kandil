@@ -42,9 +42,20 @@ Sohbetler, dosyalar ve resimler bilgisayarında, `data/` klasöründe kalır. Uy
 
 ## Gerekenler
 
-- Windows 11, en az 8 GB bellekli NVIDIA ekran kartı, 64 GB RAM. Daha azı denenmedi.
-- Diskte 45 GB boş yer, çizimle birlikte 61 GB.
-- [Python 3.13](https://www.python.org), [Node.js 24](https://nodejs.org) veya üstü, [uv](https://docs.astral.sh/uv/), Git, Chrome ya da Edge.
+| | En az | Önerilen | Denenen |
+| --- | --- | --- | --- |
+| Ekran kartı | 8 GB bellekli NVIDIA RTX 20, 30, 40 veya 50 serisi, örneğin RTX 2070, 3060 Ti, 3070, 4060, 5060 | 12 GB veya daha çok bellekli NVIDIA RTX, örneğin RTX 3060 12 GB, 4070, 5070, 3090, 4090 | RTX 4070 Laptop, 8 GB |
+| NVIDIA sürücüsü | 580.65 | en yenisi | 617.42 |
+| RAM | 32 GB (denenmedi) | 64 GB | 64 GB |
+| İşlemci | AVX2 destekli 64 bit Intel veya AMD | 16 veya daha çok iş parçacığı | Core i9-13900HX |
+| Boş disk alanı | 45 GB, SSD üzerinde | çizimle birlikte 61 GB, NVMe SSD üzerinde | NVMe SSD |
+| Sistem | Windows 11 | Windows 11 | Windows 11 Pro |
+
+- **Kandil yalnızca son sütundaki bilgisayarda denendi.** Kart serileri ve sürücü sürümü motorun kendi paketinden alındı. İlk iki sütunun kalanı tahmindir.
+- **AMD ve Intel ekran kartları** bu kurulumla **çalışmaz**. 8 GB'tan az bellekli NVIDIA kartlar denenmedi.
+- **Hız:** denenen laptopta saniyede 47 ile 61 token. RAM azaldıkça modelin daha büyük kısmı diskten okunur ve cevaplar yavaşlar: motoru yapanlar aynı kartta, 16 GB RAM ve biraz daha küçük bir model dosyasıyla (36 GB, buradaki 38 GB) saniyede 27 ile 31 token [ölçtü](https://github.com/AtomicBot-ai/atomic-engine/blob/8c8cc0af7e8c92f05922e3024f454c895c2de66e/README.md#benchmarks). Daha da küçük bir dosyayla 12 GB bellekli RTX 4070, laptop kartından yaklaşık iki kat hızlıydı.
+- **İşlemcide 16'dan az iş parçacığı varsa** `engine.json` içinde `--threads` satırından sonraki sayıyı düşür, 15 olarak ayarlı.
+- Programlar: [Python 3.13](https://www.python.org), [Node.js 24](https://nodejs.org) veya üstü, [uv](https://docs.astral.sh/uv/), Git, Chrome ya da Edge.
 
 ## Kurulum
 

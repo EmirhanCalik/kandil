@@ -42,9 +42,20 @@ Chats, files and pictures stay on your computer in `data/`. Once a day the app a
 
 ## Requirements
 
-- Windows 11, an NVIDIA graphics card with 8 GB or more, 64 GB RAM. Less memory is not tested.
-- 45 GB of free disk space, 61 GB with drawing.
-- [Python 3.13](https://www.python.org), [Node.js 24](https://nodejs.org) or later, [uv](https://docs.astral.sh/uv/), Git, and Chrome or Edge.
+| | Minimum | Recommended | Tested on |
+| --- | --- | --- | --- |
+| Graphics card | NVIDIA RTX 20, 30, 40 or 50 series with 8 GB, for example RTX 2070, 3060 Ti, 3070, 4060, 5060 | NVIDIA RTX with 12 GB or more, for example RTX 3060 12 GB, 4070, 5070, 3090, 4090 | RTX 4070 Laptop, 8 GB |
+| NVIDIA driver | 580.65 | the latest | 617.42 |
+| RAM | 32 GB (not tested) | 64 GB | 64 GB |
+| Processor | 64-bit Intel or AMD with AVX2 | 16 threads or more | Core i9-13900HX |
+| Free disk space | 45 GB, on an SSD | 61 GB with drawing, on an NVMe SSD | NVMe SSD |
+| System | Windows 11 | Windows 11 | Windows 11 Pro |
+
+- **Only the last column was tested with Kandil.** The card series and the driver come from the engine's own package. The rest of the first two columns is an estimate.
+- **AMD and Intel graphics cards do not work** with this setup. NVIDIA cards with less than 8 GB were not tried.
+- **Speed:** 47 to 61 tokens per second on the tested laptop. With less RAM, more of the model is read from the disk and answers get slower: the engine's authors [measured](https://github.com/AtomicBot-ai/atomic-engine/blob/8c8cc0af7e8c92f05922e3024f454c895c2de66e/README.md#benchmarks) 27 to 31 tokens per second on the same card with 16 GB RAM and a slightly smaller model file (36 GB, here 38 GB). With a smaller file still, an RTX 4070 with 12 GB was about twice as fast as the laptop card.
+- **Fewer than 16 processor threads:** lower the number after `--threads` in `engine.json`, it is set to 15.
+- Programs: [Python 3.13](https://www.python.org), [Node.js 24](https://nodejs.org) or later, [uv](https://docs.astral.sh/uv/), Git, and Chrome or Edge.
 
 ## Setup
 
