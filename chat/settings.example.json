@@ -1,0 +1,39 @@
+{
+  "port": 18090,
+  "model_name": "Qwen4 35B",
+  "engines": {
+    "text": {
+      "command": ["{root}/venv/Scripts/python.exe", "-X", "utf8", "-m", "serve.server", "--engine", "strata",
+                  "--config", "{root}/engine.json", "--port", "18081", "--host", "127.0.0.1"],
+      "cwd": "{root}/src/terminal", "url": "http://127.0.0.1:18081", "health": "/v1/models",
+      "key_env": "STRATA_API_KEY", "log": "{root}/data/sohbet/motor-metin.log",
+      "budget_chars": 120000, "max_tokens": 12000
+    },
+    "vision": {
+      "command": ["{root}/llamacpp/llama-server.exe",
+                  "-m", "{root}/models/Qwen4-35B-A3B-AD-Q4_K_M-v2.gguf",
+                  "--mmproj", "{root}/models/mmproj-Qwen4-35B-A3B-BF16.gguf", "--host", "127.0.0.1", "--port", "18082",
+                  "-c", "32768", "-np", "1", "-t", "8", "--fit", "on", "--fit-target", "640", "--spec-type", "draft-mtp",
+                  "--temp", "0.3", "--top-p", "0.95", "--top-k", "20", "--min-p", "0.1"],
+      "cwd": "{root}", "url": "http://127.0.0.1:18082", "health": "/health",
+      "key_env": "LLAMA_API_KEY", "log": "{root}/data/sohbet/motor-resim.log",
+      "budget_chars": 50000, "max_tokens": 6000
+    }
+  },
+  "tools": {"internet": "{root}/mcp/internet.json", "files": "{root}/mcp/files.json",
+            "chrome": "{root}/mcp/chrome.json", "computer": "{root}/mcp/computer.json"},
+  "needs": {"chrome": "{local}/Google/Chrome/User Data/Default/Extensions/mmlmfjhmonkocbjadbfplnigmagldckm"},
+  "drawing": {
+    "command": ["{root}/drawing/bin/sd-cli.exe", "--diffusion-model", "{root}/drawing/models/z_image_turbo-Q6_K.gguf",
+                "--llm", "{root}/drawing/models/Qwen3-4B-Instruct-2507-Q6_K.gguf", "--vae", "{root}/drawing/models/ae.safetensors",
+                "--cfg-scale", "1.0", "--steps", "8", "--attn-type", "flash", "--offload-to-cpu"],
+    "edit": ["{root}/drawing/bin/sd-cli.exe", "--diffusion-model", "{root}/drawing/models/flux-2-klein-4b-Q8_0.gguf",
+      "--llm", "{root}/drawing/models/Qwen3-4B-Instruct-2507-Q6_K.gguf",
+      "--vae", "{root}/drawing/models/flux2-vae.safetensors", "--cfg-scale", "1.0", "--sampling-method", "euler",
+      "--steps", "4", "--attn-type", "flash", "--offload-to-cpu"],
+    "folder": "{root}/data/cizim", "log": "{root}/data/sohbet/cizim.log"
+  },
+  "folder": "{home}/Kandil",
+  "backup": "{home}/Documents/Kandil yedek",
+  "data": "{root}/data/sohbet"
+}
