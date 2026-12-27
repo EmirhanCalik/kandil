@@ -1,0 +1,20 @@
+# made on this computer
+/src/
+/venv/
+/winmcp/
+/engine/
+/llamacpp/
+/drawing/
+/models/
+/data/
+/engine.json
+/chat/settings.json
+
+# leftovers of the tools
+node_modules/
+__pycache__/
+.ruff_cache/
+/chat/test-results/
+/chat/playwright-report/
+/chat/e2e/.data/
+*.log
