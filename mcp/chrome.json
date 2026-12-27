@@ -1,0 +1,8 @@
+{"mcpServers": {
+  "chrome": {"command": "{root}/venv/Scripts/python.exe",
+    "args": ["-I", "{root}/tools/mcp_filter.py", "--allow",
+      "browser_navigate,browser_navigate_back,browser_snapshot,browser_click,browser_type,browser_press_key,browser_select_option,browser_hover,browser_wait_for,browser_tabs,browser_find",
+      "--drop-arg", "filename", "--client-name", "Kandil", "--", "npx", "-y", "@playwright/mcp@0.0.88", "--extension", "--cdp-timeout", "55000", "--no-webmcp",
+      "--session-name", "Kandil", "--session-color", "blue", "--output-dir", "{root}/data/chrome"],
+    "cwd": "{root}/data/chrome"}
+}}

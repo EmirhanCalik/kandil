@@ -1,0 +1,11 @@
+{"mcpServers": {
+  "computer": {"command": "{root}/venv/Scripts/python.exe",
+    "args": ["-I", "{root}/tools/mcp_filter.py", "--allow", "Snapshot,Click,Type,Scroll,Move,Shortcut,Wait,App,Clipboard",
+      "--drop-arg", "label", "--drop-arg", "use_vision", "--drop-arg", "use_annotation", "--drop-arg", "use_ui_tree",
+      "--drop-arg", "width_reference_line", "--drop-arg", "height_reference_line", "--drop-arg", "display",
+      "--join-text", "--drop-arg", "executable", "--drop-arg", "args", "--drop-arg", "cwd",
+      "--", "{root}/winmcp/Scripts/python.exe", "-I", "-m", "windows_mcp", "serve",
+      "--tools", "Snapshot,Click,Type,Scroll,Move,Shortcut,Wait,App,Clipboard"],
+    "env": {"ANONYMIZED_TELEMETRY": "false", "WINDOWS_MCP_DISABLE_FLASH": "1", "WINDOWS_MCP_MAX_TREE_ELEMENTS": "300",
+      "FASTMCP_CHECK_FOR_UPDATES": "off", "PYTHONIOENCODING": "utf-8"}}
+}}
