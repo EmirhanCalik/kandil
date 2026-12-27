@@ -1,0 +1,22 @@
+{
+  "port": 18190,
+  "model_name": "Deneme modeli",
+  "engines": {
+    "text": {"command": ["{root}/venv/Scripts/python.exe", "{root}/chat/tests/fake_engine.py", "18191"],
+      "url": "http://127.0.0.1:18191", "health": "/v1/models", "key_env": "STRATA_API_KEY",
+      "log": "{root}/chat/e2e/.data/text.log", "budget_chars": 50000, "max_tokens": 100},
+    "vision": {"command": ["{root}/venv/Scripts/python.exe", "{root}/chat/tests/fake_engine.py", "18192"],
+      "url": "http://127.0.0.1:18192", "health": "/v1/models", "key_env": "LLAMA_API_KEY",
+      "log": "{root}/chat/e2e/.data/vision.log", "budget_chars": 50000, "max_tokens": 100}
+  },
+  "tools": {"internet": "{root}/chat/e2e/tools.json", "files": "{root}/chat/e2e/tools-files.json",
+    "chrome": "{root}/chat/e2e/tools-chrome.json", "computer": "{root}/chat/e2e/tools-computer.json"},
+  "needs": {"chrome": "{root}/chat/e2e/.data/eklenti"},
+  "pointer": ["{root}/venv/Scripts/python.exe", "{root}/chat/tests/fake_pointer.py"],
+  "drawing": {
+    "command": ["{root}/venv/Scripts/python.exe", "{root}/chat/tests/fake_sd.py", "--steps", "8"],
+    "edit": ["{root}/venv/Scripts/python.exe", "{root}/chat/tests/fake_sd.py", "--steps", "4"],
+    "folder": "{root}/chat/e2e/.data/cizim", "log": "{root}/chat/e2e/.data/cizim.log"
+  },
+  "data": "{root}/chat/e2e/.data"
+}
