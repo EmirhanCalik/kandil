@@ -1,0 +1,9 @@
+line-length = 130
+src = [".", "tests"]
+
+[lint]
+select = ["E", "F", "W", "B", "I", "UP", "SIM", "BLE", "S110"]
+ignore = ["SIM105"]      # try/except/pass reads better here than contextlib.suppress
+
+[lint.per-file-ignores]
+"app.py" = ["E402", "SIM115"]
