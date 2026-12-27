@@ -10,7 +10,7 @@ const unit = (name) => ["unit " + name, python, ["-X", "utf8", "-m", "unittest",
 const jobs = [
   ["eslint", process.execPath, [join(root, "node_modules/eslint/bin/eslint.js"), "."]],
   ["ruff", python, ["-m", "ruff", "check", "--config", "ruff.toml", "--exclude", "node_modules", ".", "../tools"]],
-  unit("test_files"), unit("test_backup"), unit("test_app"), unit("test_agent.Answer"), unit("test_agent.Messages"), unit("test_agent.Addresses"), unit("test_computer"), unit("test_drawing.Drawing"), unit("test_drawing.Editing"), unit("test_server.Api"), unit("test_server.Pictures"), unit("test_server.Engine"), unit("test_mcp_filter"), unit("test_prepare"),
+  unit("test_files"), unit("test_backup"), unit("test_app"), unit("test_agent.Answer"), unit("test_agent.Messages"), unit("test_agent.Addresses"), unit("test_computer"), unit("test_drawing.Drawing"), unit("test_drawing.Editing"), unit("test_server.Api"), unit("test_server.Pictures"), unit("test_server.Engine"), unit("test_mcp_filter"), unit("test_prepare"), unit("test_install"),
 ];
 
 const results = await Promise.all(jobs.map(([name, command, args]) => new Promise((resolve) => {
